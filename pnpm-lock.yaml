@@ -170,8 +170,8 @@ importers:
         specifier: ^2.1.8
         version: 2.1.8(hono@4.13.19)
       argon2:
-        specifier: ^0.45.2
-        version: 0.45.2
+        specifier: ^0.45.3
+        version: 0.45.3
       dotenv:
         specifier: ^18.0.10
         version: 18.0.10
@@ -809,8 +809,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  argon2@0.45.2:
-    resolution: {integrity: sha512-41gOiSQBpQf+7H7HyLZbUqRZxrNk5ps39TsJKILjWuOyAOialUkztuIVL/Y/l+n5iSA2C4/jFg3FUYso/cX7TA==}
+  argon2@0.45.3:
+    resolution: {integrity: sha512-shNV0w6bACcEWcHIKYNXsqgP6d66qjG3U6gFwicYx9Em3L0mjEK3OTDpJeiMArBNuQrtg9E11f7PL6/3mLJvTg==}
     engines: {node: '>=16.17.0'}
 
   atomic-sleep@1.0.0:
@@ -1470,7 +1470,7 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  argon2@0.45.2:
+  argon2@0.45.3:
     dependencies:
       '@phc/format': 1.0.0
       cross-env: 10.1.0
