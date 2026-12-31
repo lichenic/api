@@ -23,6 +23,8 @@ export type ErrorCode =
     | "auth.invalid_input"
     | "auth.identifier_taken"
     | "auth.invalid_credentials"
+    | "auth.captcha_failed"
+    | "auth.captcha_unavailable"
     | "auth.unauthenticated"
     | "auth.session_expired"
     | "posts.invalid_input"

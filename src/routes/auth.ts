@@ -1,4 +1,5 @@
 import { getBearerToken, requireSession, type SessionVariables } from "#api/services/auth.js";
+import { verifyCaptcha } from "../services/captcha.js";
 import { toPublicUser } from "#api/services/user.js";
 import { db } from "#db";
 import { sessions, users } from "#db/schema.js";
@@ -20,11 +21,13 @@ const registerSchema = z.object({
         .regex(/^[a-z0-9_]+$/i),
     email: z.email(),
     password: z.string().min(8).max(128),
+    capToken: z.string().optional(),
 });
 
 const loginSchema = z.object({
     identifier: z.string().min(1), // email or username
     password: z.string().min(1),
+    capToken: z.string().optional(),
 });
 
 async function startSession(userId: string) {
@@ -40,7 +43,11 @@ auth.post("/register", async c => {
         return c.fail("auth.invalid_input", "invalid input", 400, z.flattenError(parsed.error));
     }
 
-    const { username, email, password } = parsed.data;
+    const { username, email, password, capToken } = parsed.data;
+    const captcha = await verifyCaptcha(capToken, "signup");
+    if (captcha === "failed") return c.fail("auth.captcha_failed", "captcha failed", 403);
+    if (captcha === "unavailable") return c.fail("auth.captcha_unavailable", "captcha is unavailable", 503);
+
     const existing = await db
         .select({ id: users.id })
         .from(users)
@@ -61,7 +68,11 @@ auth.post("/login", async c => {
         return c.fail("auth.invalid_input", "invalid input", 400, z.flattenError(parsed.error));
     }
 
-    const { identifier, password } = parsed.data;
+    const { identifier, password, capToken } = parsed.data;
+    const captcha = await verifyCaptcha(capToken, "login");
+    if (captcha === "failed") return c.fail("auth.captcha_failed", "captcha failed", 403);
+    if (captcha === "unavailable") return c.fail("auth.captcha_unavailable", "captcha is unavailable", 503);
+
     const [user] = await db
         .select()
         .from(users)

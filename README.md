@@ -12,13 +12,17 @@ pnpm and nodejs are required.
 pnpm i
 ```
 
-2. Start the dev server:
+2. To require a [Cap](https://trycap.dev) captcha on login and signup, set `CAP_ENDPOINT` to
+your Cap server URL followed by the site key, and `CAP_SECRET` to the site key's secret. Leave
+both empty to turn the captcha off.
+
+3. Start the dev server:
 
 ```bash
 pnpm dev
 ```
 
-3. Check the health endpoint:
+4. Check the health endpoint:
 
 ```bash
 curl localhost:3011/health
