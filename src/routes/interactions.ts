@@ -14,7 +14,7 @@ import { createReply, listReplies } from "../services/posts.js";
 export const interactionsRoute = new Hono();
 
 const replySchema = z.object({
-    title: z.string().min(1).max(200),
+    title: z.string().max(200).default(""),
     blocks: z
         .array(z.object({ type: z.literal("text"), text: z.string().min(1).max(20000) }))
         .min(1)
