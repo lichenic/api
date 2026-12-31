@@ -1,4 +1,4 @@
-import { asc, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, sql } from "drizzle-orm";
 import { db } from "#db";
 import { interactions, postBlocks, posts, users, type InteractionType } from "#db/schema.js";
 
@@ -160,7 +160,7 @@ export async function listPosts(limit = 20, viewerId?: string): Promise<PostSumm
         .select(postFields(viewerId))
         .from(posts)
         .innerJoin(users, eq(posts.authorId, users.id))
-        .where(viewerId ? notHidden(viewerId) : undefined)
+        .where(and(isNull(posts.replyToId), viewerId ? notHidden(viewerId) : undefined))
         .orderBy(desc(posts.createdAt), desc(posts.id))
         .limit(limit);
 
