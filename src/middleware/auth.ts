@@ -1,3 +1,4 @@
+import { getBearerToken } from "../services/auth.js";
 import { db } from "#db";
 import { apiTokens, sessions, users } from "#db/schema.js";
 import { and, eq, gt, isNull, or } from "drizzle-orm";
@@ -41,22 +42,21 @@ async function authenticate(c: Context): Promise<AuthResult> {
                 ),
             )
             .limit(1);
-        if (!row) return { status: "unauthorized" };
+        if (row) {
+            db.update(apiTokens)
+                .set({ lastUsedAt: new Date() })
+                .where(eq(apiTokens.id, row.tokenId))
+                .catch(() => {});
 
-        // fire and forget
-        db.update(apiTokens)
-            .set({ lastUsedAt: new Date() })
-            .where(eq(apiTokens.id, row.tokenId))
-            .catch(() => {});
-
-        return {
-            status: "authenticated",
-            user: { id: row.id, username: row.username },
-            via: "token",
-        };
+            return {
+                status: "authenticated",
+                user: { id: row.id, username: row.username },
+                via: "token",
+            };
+        }
     }
 
-    const sessionId = getCookie(c, "session");
+    const sessionId = getBearerToken(c) ?? getCookie(c, "session");
     if (!sessionId) return { status: "anonymous" };
 
     const [row] = await db
