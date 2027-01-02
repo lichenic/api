@@ -6,6 +6,7 @@ import { fail } from "./lib/response.js";
 import { requestLogger } from "./middleware/log.js";
 import { responseHelpers } from "./middleware/response.js";
 import { auth } from "./routes/auth.js";
+import { embedsRoute } from "./routes/embeds.js";
 import { interactionsRoute } from "./routes/interactions.js";
 import { postsRoute } from "./routes/posts.js";
 
@@ -37,6 +38,7 @@ app.get("/health", c => c.json({ ok: true }));
 app.route("/auth", auth);
 app.route("/posts", postsRoute);
 app.route("/posts", interactionsRoute);
+app.route("/embeds", embedsRoute);
 
 app.notFound(c => fail(c, "not_found", "route not found", 404));
 
